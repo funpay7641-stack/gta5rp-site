@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA 5 RP</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+height:100vh;
+background:#0a0014;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+color:white;
+cursor:crosshair;
+}
+
+/* Двигающиеся клетки */
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background-image:
+linear-gradient(rgba(140,0,255,0.12) 1px, transparent 1px),
+linear-gradient(90deg, rgba(140,0,255,0.12) 1px, transparent 1px);
+background-size:50px 50px;
+animation:moveGrid 25s linear infinite;
+}
+
+@keyframes moveGrid{
+from{transform:translate(0,0);}
+to{transform:translate(-50px,-50px);}
+}
+
+/* Частицы */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:0;
+}
+
+/* Контейнер */
+.container{
+position:relative;
+z-index:2;
+text-align:center;
+background:rgba(25,0,45,0.9);
+padding:70px;
+border-radius:25px;
+box-shadow:0 0 80px rgba(150,0,255,0.7);
+backdrop-filter:blur(15px);
+}
+
+/* Логотип */
+h1{
+font-size:55px;
+margin-bottom:50px;
+color:#e0aaff;
+text-shadow:
+0 0 10px #c77dff,
+0 0 20px #9d4edd,
+0 0 40px #7b2cbf;
+letter-spacing:5px;
+}
+
+/* Кнопки */
+.btn{
+display:block;
+width:300px;
+margin:20px auto;
+padding:20px;
+font-size:19px;
+border:none;
+border-radius:16px;
+cursor:pointer;
+transition:0.3s;
+font-weight:bold;
+position:relative;
+overflow:hidden;
+}
+
+/* Скачать */
+.download{
+background:linear-gradient(45deg,#6a00f4,#9d4edd);
+color:white;
+box-shadow:0 0 25px #7b2cbf;
+}
+
+.download:hover{
+transform:scale(1.12);
+box-shadow:0 0 50px #c77dff;
+}
+
+/* Анимация скачивания */
+.downloading{
+background:linear-gradient(45deg,#3a0ca3,#7209b7);
+}
+
+/* Discord */
+.discord{
+background:linear-gradient(45deg,#5865F2,#404eed);
+color:white;
+box-shadow:0 0 25px #5865F2;
+}
+
+.discord:hover{
+transform:scale(1.12);
+box-shadow:0 0 50px #8892ff;
+}
+
+.footer{
+margin-top:40px;
+color:#aaa;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+<h1>GTA 5 RP</h1>
+
+<button class="btn download" id="downloadBtn" onclick="downloadFile()">
+⬇ Скачать файл
+</button>
+
+<a href="https://discord.gg/EzUCMbvy" target="_blank">
+<button class="btn discord">💬 Наш Discord</button>
+</a>
+
+<div class="footer">© 2026 GTA 5 RP | Security</div>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://files.catbox.moe/9y9b6k.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Частицы
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<80;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+radius:Math.random()*2,
+dx:(Math.random()-0.5)*1,
+dy:(Math.random()-0.5)*1
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#9d4edd";
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+ctx.fill();
+p.x+=p.dx;
+p.y+=p.dy;
+if(p.x<0||p.x>canvas.width)p.dx*=-1;
+if(p.y<0||p.y>canvas.height)p.dy*=-1;
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+// Скачивание
+function downloadFile(){
+let btn=document.getElementById("downloadBtn");
+btn.innerText="⏳ Downloading...";
+btn.classList.add("downloading");
+
+setTimeout(()=>{
+const link=document.createElement("a");
+link.href="https://drive.google.com/uc?export=download&id=1x6Q09Q4H2bTuDztIl8g8mFOFysCUQVy4";
+link.click();
+btn.innerText="⬇ Скачать файл";
+btn.classList.remove("downloading");
+},1500);
+}
+
+// Музыка после первого клика
+document.body.addEventListener("click",function(){
+document.getElementById("bgMusic").play();
+},{once:true});
+</script>
+
+</body>
+</html>
